@@ -1,0 +1,75 @@
+# Pengaruh Penggunaan AI terhadap Produktivitas
+
+Analisis regresi linear dengan pendekatan CRISP-DM untuk melihat apakah cara seseorang memakai AI berhubungan dengan skor produktivitasnya. Proyek ini adalah tugas akhir (UAS) mata kuliah Fundamental Data Analyst.
+
+## Hasil utama
+
+Model regresi linear menjelaskan sekitar **58%** variasi skor produktivitas pada data uji, dan lebih akurat daripada baseline yang selalu menebak rata-rata.
+
+| Metrik | Regresi linear | Baseline (rata-rata) |
+| --- | --- | --- |
+| MSE | 1,0360 | 2,4810 |
+| RMSE | 1,0179 | 1,5751 |
+| R² | 0,5824 | 0,0000 |
+| MAPE | 15,74% | 26,96% |
+
+Temuan:
+
+- **Jam pakai AI per hari** paling berhubungan dengan produktivitas (korelasi 0,78, koefisien 0,4418). Setiap tambahan 1 jam per hari, skor naik sekitar 0,44 poin.
+- **Waktu yang dihemat per minggu** juga berhubungan positif (korelasi 0,76, koefisien 0,1450).
+- **Biaya langganan AI** hampir tidak berhubungan dengan produktivitas (korelasi 0,01, koefisien 0,0027).
+
+![Jam pakai AI vs produktivitas](images/jam_pakai_ai_vs_produktivitas.png)
+
+## Isi repo
+
+```
+.
+├── notebooks/regresi_linear_ai_produktivitas.ipynb   program lengkap (Google Colab)
+├── data/AI_Usage_and_Impact_on_Students_and_Professionals.csv
+├── laporan/                                          laporan UAS (.docx dan .pdf)
+├── slides/                                           slide presentasi (.pdf)
+├── images/                                           grafik hasil program
+└── requirements.txt
+```
+
+## Alur kerja (CRISP-DM)
+
+1. **Business Understanding:** menentukan pertanyaan dan tujuan analisis.
+2. **Data Understanding:** memeriksa struktur data (300 baris, 19 kolom), data kosong, dan duplikat.
+3. **Data Preparation:** menghapus 12 baris duplikat dan 4 kolom yang tidak dipakai, mengubah teks seperti "2 hrs" menjadi angka, menghapus baris tanpa target dan nilai tidak wajar (tersisa 270 baris), one-hot encoding (7 fitur menjadi 14 kolom), pembagian data 80:20 (216 latih, 54 uji), dan pengisian data kosong dengan median data latih.
+4. **Modeling:** `LinearRegression` dari scikit-learn, dibandingkan dengan baseline rata-rata.
+5. **Evaluation:** MSE, RMSE, R², MAPE, dan grafik actual vs predicted.
+
+![Heatmap korelasi](images/heatmap_korelasi.png)
+
+## Cara menjalankan
+
+**Google Colab**
+
+1. Buka `notebooks/regresi_linear_ai_produktivitas.ipynb` di Colab.
+2. Upload file CSV dari folder `data/` lewat ikon folder di sisi kiri Colab.
+3. Pilih **Runtime > Run all**.
+
+**Komputer sendiri**
+
+```bash
+pip install -r requirements.txt
+```
+
+Lalu ubah alamat file di sel pembacaan data dari `/content/AI_Usage_and_Impact_on_Students_and_Professionals.csv` menjadi `../data/AI_Usage_and_Impact_on_Students_and_Professionals.csv`.
+
+## Keterbatasan
+
+- Datanya kecil: 270 baris setelah dibersihkan, dengan 54 data uji.
+- Skor produktivitas adalah penilaian diri responden, bukan pengukuran objektif.
+- Hasilnya menunjukkan hubungan, bukan sebab-akibat.
+- Sumber data tidak menjelaskan cara pengumpulannya, jadi temuan ini belum bisa digeneralisasi ke dunia nyata.
+
+## Dataset
+
+[AI Usage and Impact on Students & Professionals](https://www.kaggle.com/datasets/eishatuzzuhra/ai-usage-and-impact-on-students-and-professionals) oleh Eisha Tuz Zuhra di Kaggle, berlisensi CC0: Public Domain.
+
+## Penulis
+
+Ahmad Dzaky Muklas Saputra (19251240)
