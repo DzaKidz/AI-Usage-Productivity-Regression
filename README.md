@@ -32,6 +32,7 @@ Temuan:
 ├── notebooks/regresi_linear_ai_produktivitas.ipynb   program lengkap (Google Colab)
 ├── data/AI_Usage_and_Impact_on_Students_and_Professionals.csv
 ├── images/                                           grafik hasil program
+├── slides/                                           slide presentasi (.pptx)
 └── requirements.txt
 ```
 
@@ -58,7 +59,7 @@ Temuan:
 pip install -r requirements.txt
 ```
 
-Lalu buka notebook dari folder `notebooks/` dan jalankan semua sel. Notebook otomatis membaca CSV dari `/content/` (Colab) atau dari folder `data/`.
+Lalu buka notebook dari folder `notebooks/` dan jalankan semua sel. Notebook otomatis membaca CSV dari folder `data/`, atau langsung dari repo GitHub kalau folder itu tidak ada (misalnya di Colab).
 
 ## Keterbatasan
 
