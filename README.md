@@ -27,7 +27,6 @@ Temuan:
 .
 ├── notebooks/regresi_linear_ai_produktivitas.ipynb   program lengkap (Google Colab)
 ├── data/AI_Usage_and_Impact_on_Students_and_Professionals.csv
-├── laporan/                                          laporan UAS (.docx dan .pdf)
 ├── images/                                           grafik hasil program
 └── requirements.txt
 ```
