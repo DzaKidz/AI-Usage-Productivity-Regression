@@ -70,7 +70,7 @@ Lalu buka notebook dari folder `notebooks/` dan jalankan semua sel. Notebook oto
 
 ## Dataset
 
-[AI Usage and Impact on Students & Professionals](https://www.kaggle.com/datasets/eishatuzzuhra/ai-usage-and-impact-on-students-and-professionals) oleh Eisha Tuz Zuhra di Kaggle, berlisensi CC0: Public Domain.
+[AI Usage and Impact on Students & Professionals](https://www.kaggle.com/datasets/eishatuzzuhra/ai-usage-and-impact-on-students-and-professionals) oleh Eisha Tuz Zuhra di Kaggle, versi 4 (diperbarui 13 November 2026). Lisensi: CC0: Public Domain, jadi data boleh dipakai dan dibagikan ulang tanpa izin.
 
 ## Penulis
 
