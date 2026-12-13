@@ -15,7 +15,7 @@ Model regresi linear menjelaskan sekitar **58%** variasi skor produktivitas pada
 
 Temuan:
 
-- **Jam pakai AI per hari** paling berhubungan dengan produktivitas (korelasi 0,78, koefisien 0,4418). Setiap tambahan 1 jam per hari, skor naik sekitar 0,44 poin.
+- **Jam pakai AI per hari** paling berhubungan dengan produktivitas (korelasi 0,78, koefisien 0,4418). Dengan fitur lain tetap, setiap tambahan 1 jam per hari berhubungan dengan skor sekitar 0,44 poin lebih tinggi.
 - **Waktu yang dihemat per minggu** juga berhubungan positif (korelasi 0,76, koefisien 0,1450).
 - **Biaya langganan AI** hampir tidak berhubungan dengan produktivitas (korelasi 0,01, koefisien 0,0027).
 
@@ -28,7 +28,6 @@ Temuan:
 ├── notebooks/regresi_linear_ai_produktivitas.ipynb   program lengkap (Google Colab)
 ├── data/AI_Usage_and_Impact_on_Students_and_Professionals.csv
 ├── laporan/                                          laporan UAS (.docx dan .pdf)
-├── slides/                                           slide presentasi (.pdf)
 ├── images/                                           grafik hasil program
 └── requirements.txt
 ```
@@ -39,7 +38,7 @@ Temuan:
 2. **Data Understanding:** memeriksa struktur data (300 baris, 19 kolom), data kosong, dan duplikat.
 3. **Data Preparation:** menghapus 12 baris duplikat dan 4 kolom yang tidak dipakai, mengubah teks seperti "2 hrs" menjadi angka, menghapus baris tanpa target dan nilai tidak wajar (tersisa 270 baris), one-hot encoding (7 fitur menjadi 14 kolom), pembagian data 80:20 (216 latih, 54 uji), dan pengisian data kosong dengan median data latih.
 4. **Modeling:** `LinearRegression` dari scikit-learn, dibandingkan dengan baseline rata-rata.
-5. **Evaluation:** MSE, RMSE, R², MAPE, dan grafik actual vs predicted.
+5. **Evaluation:** MSE, RMSE, R², MAPE, validasi silang 5-fold, dan grafik aktual vs prediksi.
 
 ![Heatmap korelasi](images/heatmap_korelasi.png)
 
@@ -57,13 +56,14 @@ Temuan:
 pip install -r requirements.txt
 ```
 
-Lalu ubah alamat file di sel pembacaan data dari `/content/AI_Usage_and_Impact_on_Students_and_Professionals.csv` menjadi `../data/AI_Usage_and_Impact_on_Students_and_Professionals.csv`.
+Lalu buka notebook dari folder `notebooks/` dan jalankan semua sel. Notebook otomatis membaca CSV dari `/content/` (Colab) atau dari folder `data/`.
 
 ## Keterbatasan
 
 - Datanya kecil: 270 baris setelah dibersihkan, dengan 54 data uji.
 - Skor produktivitas adalah penilaian diri responden, bukan pengukuran objektif.
 - Hasilnya menunjukkan hubungan, bukan sebab-akibat.
+- Jam pakai AI dan waktu yang dihemat berkorelasi 0,90, sehingga koefisien keduanya tidak stabil dan tidak bisa dibaca sendiri-sendiri.
 - Sumber data tidak menjelaskan cara pengumpulannya, jadi temuan ini belum bisa digeneralisasi ke dunia nyata.
 
 ## Dataset
