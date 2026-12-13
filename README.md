@@ -1,5 +1,7 @@
 # Pengaruh Penggunaan AI terhadap Produktivitas
 
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/DzaKidz/AI-Usage-Productivity-Regression/blob/main/notebooks/regresi_linear_ai_produktivitas.ipynb)
+
 Analisis regresi linear dengan pendekatan CRISP-DM untuk melihat apakah cara seseorang memakai AI berhubungan dengan skor produktivitasnya. Proyek ini adalah tugas akhir (UAS) mata kuliah Fundamental Data Analyst.
 
 ## Hasil utama
@@ -12,6 +14,8 @@ Model regresi linear menjelaskan sekitar **58%** variasi skor produktivitas pada
 | RMSE | 1,0179 | 1,5751 |
 | R² | 0,5824 | 0,0000 |
 | MAPE | 15,74% | 26,96% |
+
+Validasi silang 5-fold memberi R² rata-rata **0,54** (simpangan baku 0,06), jadi angka 0,58 dari satu pembagian data uji sedikit di atas rata-rata.
 
 Temuan:
 
@@ -45,9 +49,8 @@ Temuan:
 
 **Google Colab**
 
-1. Buka `notebooks/regresi_linear_ai_produktivitas.ipynb` di Colab.
-2. Upload file CSV dari folder `data/` lewat ikon folder di sisi kiri Colab.
-3. Pilih **Runtime > Run all**.
+1. Klik tombol **Open in Colab** di atas.
+2. Pilih **Runtime > Run all**. Data dibaca langsung dari repo ini, jadi tidak perlu upload file.
 
 **Komputer sendiri**
 
