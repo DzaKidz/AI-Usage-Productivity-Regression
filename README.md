@@ -59,7 +59,7 @@ Temuan:
 pip install -r requirements.txt
 ```
 
-Lalu buka notebook dari folder `notebooks/` dan jalankan semua sel. Notebook otomatis membaca CSV dari folder `data/`, atau langsung dari repo GitHub kalau folder itu tidak ada (misalnya di Colab).
+Lalu buka notebook dari folder `notebooks/` dan jalankan semua sel. Notebook membaca CSV langsung dari repo GitHub, jadi butuh koneksi internet.
 
 ## Keterbatasan
 
